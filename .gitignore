@@ -1,0 +1,8 @@
+# Results for single homes stay out of the public repository to protect residents' privacy.
+heathome_output/
+*.csv
+crops/
+*.html
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
