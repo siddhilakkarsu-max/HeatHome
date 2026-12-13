@@ -10,7 +10,7 @@ ResNet-18, first trained on ImageNet photos, then fine-tuned on hand-labeled roo
 
 ## Data
 
-USDA NAIP aerial imagery (red, green, blue, about 0.6 m per pixel) from Microsoft Planetary Computer. Home outlines come from OpenStreetMap. Labels were made by hand by the project team. Labeled data are not published, because they point to individual homes.
+USDA NAIP aerial imagery (red, green, blue, about 0.6 m per pixel) from Microsoft Planetary Computer. Home outlines come from OpenStreetMap. The 300 training labels were made by Claude, an AI assistant, looking at each image with a red box around the center home. The homes were sampled evenly across five levels of measured roof brightness from 38 parks. Six were marked unclear, leaving 149 bright, 121 medium and 24 dark. A person then labeled 60 of the same images without seeing the AI's answers, to measure agreement. Labeled data are not published, because they point to individual homes.
 
 ## How it was tested
 
