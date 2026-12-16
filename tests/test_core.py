@@ -61,3 +61,12 @@ def test_dark_roof_scores_higher_risk():
 def test_landsat_conversion():
     # A digital number of 45000 is about 85 degrees F with the USGS scale.
     assert abs(kelvin_to_f(landsat_st_kelvin(np.array([45000])))[0] - 85.4) < 0.5
+
+
+def test_shape_features_orientation():
+    from shapely.geometry import box
+    from heathome_core import shape_features
+    ew = shape_features(box(0, 0, 20, 4))   # long side runs east to west
+    ns = shape_features(box(0, 0, 4, 20))   # long side runs north to south
+    assert ew["east_west_share"] > 0.99 and ns["east_west_share"] < 0.01
+    assert abs(ew["elongation"] - 5.0) < 1e-6

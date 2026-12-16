@@ -159,3 +159,23 @@ def heat_risk_score(df):
     # Turn into a 0 to 100 percentile so it is easy to explain.
     ranks = raw.argsort().argsort()
     return 100.0 * ranks / max(len(raw) - 1, 1)
+
+
+def shape_features(geom_m):
+    # Describes a home's footprint from its outline, in meters.
+    # east_west_share: 1 when the long side runs east to west, 0 when it runs
+    # north to south. The direction a home faces changes how much afternoon
+    # sun hits its long walls.
+    # elongation: how many times longer the home is than it is wide.
+    rect = geom_m.minimum_rotated_rectangle
+    xs, ys = rect.exterior.coords.xy
+    sides = []
+    for i in range(4):
+        dx, dy = xs[i + 1] - xs[i], ys[i + 1] - ys[i]
+        sides.append((math.hypot(dx, dy), dx, dy))
+    long_side = max(sides)
+    short_len = min(s[0] for s in sides)
+    length, dx, dy = long_side
+    east_west_share = abs(dx) / length if length else 0.0
+    elongation = length / short_len if short_len else 1.0
+    return {"east_west_share": float(east_west_share), "elongation": float(elongation)}
