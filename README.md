@@ -16,10 +16,11 @@ Maps of where mobile home parks are already exist. What does not exist yet is a 
 4. Adds summer surface temperature from Landsat satellites.
 5. Combines these into a heat-risk score from 0 to 100 and draws a map.
 6. Saves a small picture of each home so roofs can be hand-labeled and an image model can be trained and tested (notebook 2).
+7. Compares three roof models, uses conformal prediction to send unsure homes to a person, tests how much the visit list depends on the score's design, checks results by park income, and runs in other counties (notebook 3). Summary numbers from the December 2026 run are in `results/results_v3.json`.
 
 ## How to run it
 
-Open `notebooks/HeatHome_1_data_and_features.ipynb` in Google Colab and choose Runtime > Run all. Nothing needs to be installed on your computer. The images come from Microsoft's Planetary Computer, which needs no account.
+Open `notebooks/HeatHome_1_data_and_features.ipynb` in Google Colab and choose Runtime > Run all, then notebooks 2 and 3 in order (notebook 3 runs fastest on a T4 GPU). Nothing needs to be installed on your computer. The images come from Microsoft's Planetary Computer, which needs no account.
 
 To run the tests on your own computer:
 

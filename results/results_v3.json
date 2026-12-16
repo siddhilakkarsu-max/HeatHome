@@ -1,0 +1,204 @@
+{
+ "cv": {
+  "Brightness rule": {
+   "accuracy": 0.8435,
+   "macro_f1": 0.7992,
+   "dark_recall": 0.6667,
+   "dark_precision": 0.7273,
+   "n": 294
+  },
+  "Color (RGB)": {
+   "accuracy": 0.7676,
+   "macro_f1": 0.7724,
+   "dark_recall": 0.9722,
+   "dark_precision": 0.6737,
+   "n": 294
+  },
+  "Color + near-infrared": {
+   "accuracy": 0.7937,
+   "macro_f1": 0.7934,
+   "dark_recall": 0.8889,
+   "dark_precision": 0.7443,
+   "n": 294
+  },
+  "Fusion: RGB + NIR + home layout": {
+   "accuracy": 0.7993,
+   "macro_f1": 0.7995,
+   "dark_recall": 0.9028,
+   "dark_precision": 0.7329,
+   "n": 294
+  }
+ },
+ "cv_n": {
+  "homes": 294,
+  "parks": 37,
+  "dark": 24,
+  "seeds": 3
+ },
+ "best_model": "Color (RGB)",
+ "conformal": {
+  "target_coverage": 0.9,
+  "coverage": 0.9116,
+  "answered_share": 0.7449,
+  "accuracy_when_answered": 0.8813,
+  "dark_in_set_recall": 1.0,
+  "old_cutoff_answered_share": 0.7041,
+  "old_cutoff_accuracy_when_answered": 0.8841
+ },
+ "maricopa_v3": {
+  "homes": 9486,
+  "pred_counts": {
+   "bright": 4426,
+   "medium": 4232,
+   "dark": 828
+  },
+  "review_share": 0.196
+ },
+ "sensitivity": {
+  "No satellite temperature": {
+   "top_fifth_kept": 0.6296,
+   "spearman": 0.8149
+  },
+  "No neighbor distance": {
+   "top_fifth_kept": 0.6391,
+   "spearman": 0.7782
+  },
+  "Neighbor distance reversed": {
+   "top_fifth_kept": 0.4673,
+   "spearman": 0.3414
+  },
+  "No green space": {
+   "top_fifth_kept": 0.8498,
+   "spearman": 0.8996
+  },
+  "Raw brightness instead of SI roof model": {
+   "top_fifth_kept": 0.7329,
+   "spearman": 0.9169
+  },
+  "Weights learned from satellite temperature": {
+   "top_fifth_kept": 0.4041,
+   "spearman": -0.0207
+  }
+ },
+ "ridge_weights": {
+  "dark_roof": 0.162,
+  "greenery": -0.098,
+  "neighbor_distance": 0.142
+ },
+ "fairness": {
+  "lower": {
+   "parks": 11,
+   "labeled_homes": 88,
+   "accuracy": 0.8523,
+   "review_share": 0.2841,
+   "dark_roofs": 9,
+   "dark_missed": 0,
+   "median_income": 48647,
+   "homes": 2735,
+   "mean_score": 53.54
+  },
+  "middle": {
+   "parks": 10,
+   "labeled_homes": 88,
+   "accuracy": 0.8295,
+   "review_share": 0.2045,
+   "dark_roofs": 4,
+   "dark_missed": 0,
+   "median_income": 53278,
+   "homes": 3255,
+   "mean_score": 46.54
+  },
+  "higher": {
+   "parks": 9,
+   "labeled_homes": 61,
+   "accuracy": 0.7869,
+   "review_share": 0.2623,
+   "dark_roofs": 5,
+   "dark_missed": 0,
+   "median_income": 69449,
+   "homes": 1977,
+   "mean_score": 45.45
+  }
+ },
+ "fairness_source": "Census geocoder tracts + ACS 2020-2024 5-year B19013 via Census Reporter; 33 of 40 parks matched",
+ "counties": [
+  {
+   "county": "Maricopa County, AZ",
+   "parks": 40,
+   "homes": 9486,
+   "naip_date": "2025-06-07",
+   "median_surface_temp_f": 137.3,
+   "rho_brightness_temp": -0.4188,
+   "rho_green_temp": -0.0255,
+   "within_park_spread_p10_p90": 64.86,
+   "predicted_dark_share": 0.0873
+  },
+  {
+   "county": "Harris County, TX",
+   "parks": 12,
+   "homes": 712,
+   "naip_date": "2024-10-19",
+   "median_surface_temp_f": 114.89,
+   "rho_brightness_temp": 0.139,
+   "rho_green_temp": -0.3726,
+   "within_park_spread_p10_p90": 45.8,
+   "predicted_dark_share": 0.0576
+  },
+  {
+   "county": "Pima County, AZ",
+   "parks": 12,
+   "homes": 5751,
+   "naip_date": "2025-08-04",
+   "median_surface_temp_f": 124.59,
+   "rho_brightness_temp": -0.3465,
+   "rho_green_temp": -0.028,
+   "within_park_spread_p10_p90": 50.99,
+   "predicted_dark_share": 0.0791
+  }
+ ],
+ "counties_not_run": "Pinellas FL, Fresno CA, Kern CA: Overpass servers returned errors on repeated tries (Dec 16, 2026)",
+ "public_summary": {
+  "parks_published": 64,
+  "parks_hidden": 0
+ },
+ "case_study": {
+  "park": "Hacienda de Valencia Mobile Home Park",
+  "homes": 370,
+  "pair": [
+   {
+    "score": 3.65,
+    "dark_prob": 0.0009,
+    "brightness": 0.912,
+    "temp_f": 138.04,
+    "green": 0.108,
+    "nn_m": 19.61
+   },
+   {
+    "score": 96.54,
+    "dark_prob": 0.9997,
+    "brightness": 0.583,
+    "temp_f": 138.88,
+    "green": 0.0172,
+    "nn_m": 15.56
+   }
+  ]
+ },
+ "within_park_top_vs_bottom_median": {
+  "roof_brightness": {
+   "bottom": 0.8689,
+   "top": 0.7654
+  },
+  "surface_temp_f": {
+   "bottom": 136.4,
+   "top": 138.52
+  },
+  "ring_green_share": {
+   "bottom": 0.0412,
+   "top": 0.0027
+  },
+  "nearest_neighbor_m": {
+   "bottom": 15.71,
+   "top": 12.84
+  }
+ }
+}

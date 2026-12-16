@@ -14,15 +14,15 @@ USDA NAIP aerial imagery (red, green, blue, about 0.6 m per pixel) from Microsof
 
 ## How it was tested
 
-The data are split by park. Every home in a test park is unseen during training. The model is compared with a simple brightness rule using accuracy, macro F1 and recall for dark roofs. A second labeler labels a sample of the same images, and agreement is measured with Cohen's kappa. In 5-fold cross-validation by park on 294 labeled homes, the model found 91.7 percent of dark roofs (22 of 24) with 76.9 percent overall accuracy (82.0 percent on the 83 percent of homes where it was confident). A brightness rule found 66.7 percent of dark roofs with 84.4 percent overall accuracy. The model is better at finding dark roofs and worse at telling bright from medium roofs.
+The data are split by park. Every home in a test park is unseen during training. The model is compared with a simple brightness rule using accuracy, macro F1 and recall for dark roofs. A second labeler labels a sample of the same images, and agreement is measured with Cohen's kappa. In notebook 3 (5-fold cross-validation by park on 294 labeled homes, averaged over 3 seeds), the color model found 97.2 percent of dark roofs with 76.8 percent overall accuracy. Adding near-infrared gave 79.4 percent accuracy and 88.9 percent dark roof recall, and the fusion model with home layout features gave 79.9 percent and 90.3 percent. The color model was kept, because it was chosen by dark roof recall plus macro F1. A brightness rule found 66.7 percent of dark roofs with 84.4 percent overall accuracy. The model is better at finding dark roofs and worse at telling bright from medium roofs. By park income group (ACS 2020 to 2024 tract median income), accuracy was 85.2, 83.0 and 78.7 percent for lower, middle and higher income parks, and no dark roof was left out of the conformal set in any group.
 
 ## When the model is unsure
 
-If the model's highest class probability is below 0.7, it does not assign a class. The home is flagged for a person to review.
+HeatHome uses split conformal prediction with a 90 percent coverage target. For each home it gives the set of classes that should contain the true class 90 percent of the time. If the set has more than one class, the home is flagged for a person to review. In cross-validation, coverage was 91.2 percent, the model answered 74 percent of homes at 88.1 percent accuracy, and every dark roof was inside its set. (The first version used a fixed 0.7 probability cut-off.)
 
 ## Where it has not been tested
 
-Only Maricopa County, Arizona, and only the NAIP image dates used in the study. It has not been tested in other states, on other imagery, on homes outside mapped parks, or on roofs with new white cool roof coatings. Results may be worse there.
+The model was trained only on Maricopa County, Arizona labels. It was run, without new labels, in Pima County, Arizona and Harris County, Texas, where its roof accuracy is unknown. In Harris County, roof brightness did not track surface temperature and green space did, so the score's weights likely need to change by climate. It has not been tested in other states, on other imagery, on homes outside mapped parks, or on roofs with new white cool roof coatings. Results may be worse there.
 
 ## Intended use
 
