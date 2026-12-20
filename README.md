@@ -62,3 +62,5 @@ See the [V2 development guide](v2/README.md) for the new park-disjoint, independ
 Generate and open the public dashboard with `python dashboard/build.py` and `dashboard/index.html`.
 
 Phase 2 adds the [blinded label-collection notebook](notebooks/HeatHome_5_phase2_label_collection.ipynb) and the [controlled model benchmark](notebooks/HeatHome_6_phase2_model_benchmark.ipynb). See the V2 guide for the 500-label target, park-disjoint (train/development/calibration/test) protocol and privacy requirements.
+
+Additional V2 work includes a GPU [automatic AI-label pilot](notebooks/HeatHome_7_automatic_training_pilot.ipynb), [independent external-county evaluation](notebooks/HeatHome_8_external_county_validation.ipynb), and [environmental exposure sensitivity analysis](notebooks/HeatHome_9_exposure_sensitivity_and_indoor_validation.ipynb). The CPU-only pilot is available using `python -m v2.cpu_pilot /private/path/to/heathome_output`.
