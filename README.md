@@ -54,3 +54,9 @@ HeatHome only uses public images and public map data. It does not collect names,
 ## AI use
 
 Claude (Anthropic) helped research the problem and wrote first drafts of the code and tests, which the team reviewed, ran and tested.
+
+## HeatHome V2 (in development)
+
+See the [V2 development guide](v2/README.md) for the new park-disjoint, independent-human-label evaluation workflow and the aggregate-only research dashboard. V1 results are retained unchanged. The V2 notebook has not yet been run on the private research data.
+
+Generate and open the public dashboard with `python dashboard/build.py` and `dashboard/index.html`.

@@ -6,3 +6,7 @@ crops/
 __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
+
+# Public aggregate-only dashboard; home-level HTML exports remain ignored.
+!dashboard/template.html
+!dashboard/index.html
