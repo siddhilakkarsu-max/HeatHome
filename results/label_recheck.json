@@ -1,0 +1,9 @@
+{
+ "date": "2026-12-16",
+ "what": "Second blind check of the same 60 AI-labeled roofs by Siddhi, using a grid of six numbered rows of 10 to prevent answer-order slips",
+ "first_attempt": {"agreement": 0.383, "cohens_kappa": -0.060, "note": "Answers matched the next picture (kappa 0.42 at a shift of one), so the first attempt had an answer-order slip"},
+ "second_attempt": {"agreement": 0.767, "agree_count": 46, "n": 60, "cohens_kappa": 0.575, "linear_weighted_kappa": 0.614,
+   "shift_check_kappa": {"-2": -0.103, "-1": -0.135, "1": -0.012, "2": -0.003},
+   "confusion_rows_ai_cols_human": {"classes": ["bright", "medium", "dark"], "bright": [29, 7, 1], "medium": [3, 14, 3], "dark": [0, 0, 3]}},
+ "note": "Aggregate counts only. The second attempt supersedes the label agreement in results/v2 (pull request 1), which used the first attempt."
+}
