@@ -44,3 +44,17 @@ python -m unittest discover -s tests -p 'test_v2*.py' -v
 ```
 
 The original tests additionally require shapely, pyproj and pytest. Keep all private files under the ignored private output directory; never commit data or model artifacts containing household identifiers.
+
+## Phase 2: human-label expansion and controlled model comparison
+
+Use notebooks 5 and 6 as the larger, pre-specified experiment (the smaller notebook 4 remains available as a pilot). Both notebooks expect the **private** notebook 2/3 artifacts in the same Drive folder, and clone the `v2/foundation` branch on a fresh Colab runtime.
+
+1. Open [notebook 5 in Colab](https://colab.research.google.com/github/siddhilakkarsu-max/HeatHome/blob/v2/foundation/notebooks/HeatHome_5_phase2_label_collection.ipynb), mount Drive, and run the setup and labeler. It creates a locked, reproducible 500-image target manifest: 160 training, 80 development, 100 calibration and 160 test. All parks are assigned before labels are collected. If a role has fewer eligible images, its actual count is lower.
+2. Label all images without seeing previous labels, AI predictions, location metadata or split roles. Use **Unclear** instead of guessing. The UI saves every answer and resumes from the same manifest. A second rater can independently review using a different pseudonym. Ratings, manifest, checksums and park assignment stay in Drive.
+3. Open [notebook 6 in Colab](https://colab.research.google.com/github/siddhilakkarsu-max/HeatHome/blob/v2/foundation/notebooks/HeatHome_6_phase2_model_benchmark.ipynb), choose a GPU, set the same rater pseudonym, and run it. The candidate models are RGB ResNet-18, RGB+NIR ResNet-18, and RGB EfficientNet-B0. Same center crop, 12 epochs and seed for all, class-weighted loss, no brightness augmentation. The classical brightness baseline is fit only on training data.
+4. Choose the neural model on development parks using the predeclared mean of dark-roof recall and macro F1. Keep it frozen. Estimate the conformal threshold on calibration parks and compare selected model against the brightness baseline on test parks once. Report class support, confusion matrices, review rate, dark-roof errors and descriptive park-bootstrap intervals.
+5. Share only the reviewed aggregate `phase2_aggregate.json` for the updated research report. Keep individual labels, crops, identifiers, checkpoints and the assignments private. Do not reroll splits or change architecture after inspecting test results.
+
+The benchmark stops if any role has fewer than five usable examples of a class, rather than silently publishing misleading metrics. This is a minimum guard, not a sufficient sample-size justification. Unclear exclusions may bias the evaluated sample. The actual study remains single-county; independent Pima and Harris labels are the next separate experiment. No neural network has been trained on new data in this code-only milestone.
+
+A second reviewer can produce a paired agreement audit using the Phase 1 audit helper: rename `label_token` to `osm_id` and `rater` to `labeler` in copies of the two private ratings frames, concatenate, then call `v2.label_audit.audit` with the two pseudonyms. Do not export the joined data.

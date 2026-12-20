@@ -60,3 +60,5 @@ Claude (Anthropic) helped research the problem and wrote first drafts of the cod
 See the [V2 development guide](v2/README.md) for the new park-disjoint, independent-human-label evaluation workflow and the aggregate-only research dashboard. V1 results are retained unchanged. The V2 notebook has not yet been run on the private research data.
 
 Generate and open the public dashboard with `python dashboard/build.py` and `dashboard/index.html`.
+
+Phase 2 adds the [blinded label-collection notebook](notebooks/HeatHome_5_phase2_label_collection.ipynb) and the [controlled model benchmark](notebooks/HeatHome_6_phase2_model_benchmark.ipynb). See the V2 guide for the 500-label target, park-disjoint (train/development/calibration/test) protocol and privacy requirements.
