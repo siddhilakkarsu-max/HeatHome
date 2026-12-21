@@ -1,0 +1,29 @@
+{
+  "shared_labels": 60,
+  "usable_labels": 60,
+  "excluded_unclear": 0,
+  "agreement": 0.38333333333333336,
+  "cohens_kappa": -0.06017191977077374,
+  "classes": [
+    "bright",
+    "medium",
+    "dark"
+  ],
+  "confusion_matrix": [
+    [
+      14,
+      20,
+      3
+    ],
+    [
+      9,
+      9,
+      2
+    ],
+    [
+      0,
+      3,
+      0
+    ]
+  ]
+}

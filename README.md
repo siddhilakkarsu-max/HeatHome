@@ -54,3 +54,15 @@ HeatHome only uses public images and public map data. It does not collect names,
 ## AI use
 
 Claude (Anthropic) helped research the problem and wrote first drafts of the code and tests, which the team reviewed, ran and tested.
+
+## HeatHome V2 (in development)
+
+See the [V2 development guide](v2/README.md) for the new park-disjoint, independent-human-label evaluation workflow and the aggregate-only research dashboard. V1 results are retained unchanged. The V2 notebook has not yet been run on the private research data.
+
+Generate and open the public dashboard with `python dashboard/build.py` and `dashboard/index.html`.
+
+Phase 2 adds the [blinded label-collection notebook](notebooks/HeatHome_5_phase2_label_collection.ipynb) and the [controlled model benchmark](notebooks/HeatHome_6_phase2_model_benchmark.ipynb). See the V2 guide for the 500-label target, park-disjoint (train/development/calibration/test) protocol and privacy requirements.
+
+Additional V2 work includes a GPU [automatic AI-label pilot](notebooks/HeatHome_7_automatic_training_pilot.ipynb), [independent external-county evaluation](notebooks/HeatHome_8_external_county_validation.ipynb), and [environmental exposure sensitivity analysis](notebooks/HeatHome_9_exposure_sensitivity_and_indoor_validation.ipynb). The CPU-only pilot is available using `python -m v2.cpu_pilot /private/path/to/heathome_output`.
+
+**V2 experimental results (Dec 19, 2026):** the actual CPU and CNN AI-label pilots, preliminary human-label audit/CV, and three-county exposure sensitivity analysis are documented in [results/v2](results/v2/README.md). The results reveal severe label disagreement and lower-than-target empirical uncertainty coverage; independent human validation remains essential.

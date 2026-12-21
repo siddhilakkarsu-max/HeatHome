@@ -1,0 +1,117 @@
+{
+  "source": "historical V3 roof probabilities and geospatial measurements, not Phase 2 frozen model",
+  "method": "county-relative empirical percentiles under predeclared hypothetical weighting scenarios",
+  "counties": [
+    {
+      "reference_complete_homes": 9486,
+      "county": "Maricopa County, AZ",
+      "homes": 9486,
+      "scored_complete": 9486,
+      "missing_any_indicator": 0,
+      "balanced_high": 1897,
+      "stable_high": 383,
+      "review_required": 4306,
+      "scenario_unstable": 3406,
+      "comparisons": {
+        "balanced": {
+          "paired_homes": 9486,
+          "baseline_high_retained": 1.0
+        },
+        "roof_emphasis": {
+          "paired_homes": 9486,
+          "baseline_high_retained": 0.8128624143384291
+        },
+        "vegetation_emphasis": {
+          "paired_homes": 9486,
+          "baseline_high_retained": 0.8244596731681603
+        },
+        "without_spacing": {
+          "paired_homes": 9486,
+          "baseline_high_retained": 0.6420664206642066
+        },
+        "spacing_reversed": {
+          "paired_homes": 9486,
+          "baseline_high_retained": 0.3647865050079072
+        },
+        "without_surface_temperature": {
+          "paired_homes": 9486,
+          "baseline_high_retained": 0.7190300474433315
+        }
+      }
+    },
+    {
+      "reference_complete_homes": 5751,
+      "county": "Pima County, AZ",
+      "homes": 5751,
+      "scored_complete": 5751,
+      "missing_any_indicator": 0,
+      "balanced_high": 1150,
+      "stable_high": 290,
+      "review_required": 5751,
+      "scenario_unstable": 1951,
+      "comparisons": {
+        "balanced": {
+          "paired_homes": 5751,
+          "baseline_high_retained": 1.0
+        },
+        "roof_emphasis": {
+          "paired_homes": 5751,
+          "baseline_high_retained": 0.8382608695652174
+        },
+        "vegetation_emphasis": {
+          "paired_homes": 5751,
+          "baseline_high_retained": 0.88
+        },
+        "without_spacing": {
+          "paired_homes": 5751,
+          "baseline_high_retained": 0.7478260869565218
+        },
+        "spacing_reversed": {
+          "paired_homes": 5751,
+          "baseline_high_retained": 0.45217391304347826
+        },
+        "without_surface_temperature": {
+          "paired_homes": 5751,
+          "baseline_high_retained": 0.6721739130434783
+        }
+      }
+    },
+    {
+      "reference_complete_homes": 712,
+      "county": "Harris County, TX",
+      "homes": 712,
+      "scored_complete": 712,
+      "missing_any_indicator": 0,
+      "balanced_high": 142,
+      "stable_high": 34,
+      "review_required": 712,
+      "scenario_unstable": 245,
+      "comparisons": {
+        "balanced": {
+          "paired_homes": 712,
+          "baseline_high_retained": 1.0
+        },
+        "roof_emphasis": {
+          "paired_homes": 712,
+          "baseline_high_retained": 0.8169014084507042
+        },
+        "vegetation_emphasis": {
+          "paired_homes": 712,
+          "baseline_high_retained": 0.8098591549295775
+        },
+        "without_spacing": {
+          "paired_homes": 712,
+          "baseline_high_retained": 0.6690140845070423
+        },
+        "spacing_reversed": {
+          "paired_homes": 712,
+          "baseline_high_retained": 0.3873239436619718
+        },
+        "without_surface_temperature": {
+          "paired_homes": 712,
+          "baseline_high_retained": 0.704225352112676
+        }
+      }
+    }
+  ]
+}

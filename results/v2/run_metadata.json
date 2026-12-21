@@ -1,0 +1,19 @@
+{
+  "experiment_date": "2026-12-19",
+  "source": "Existing private HeatHome V1 artifacts supplied by the project owner",
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.8.0",
+    "torch": "2.7.1+cpu",
+    "torchvision": "0.22.1+cpu"
+  },
+  "privacy": "Aggregate-only results. No household identifiers, coordinates, roof crops, private labels or trained checkpoints.",
+  "limitations": [
+    "AI-label pilots quantify agreement with Claude labels. They do not establish accurate roof classifications.",
+    "Only 60 existing human labels; weak agreement with AI labels warrants checking rubric and image-label alignment.",
+    "Human-only CV is exploratory, not a locked independent test. No indoor measurements or external-county human test labels available.",
+    "Exposure sensitivity uses historical V3 probabilities and hypothetical weights, not learned indoor-temperature risk."
+  ]
+}

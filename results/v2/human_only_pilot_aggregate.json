@@ -1,0 +1,122 @@
+{
+  "status": "exploratory HUMAN-only grouped cross-validation; label alignment/rubric must be checked",
+  "homes": 60,
+  "parks": 28,
+  "folds": [
+    {
+      "train_homes": 48,
+      "train_parks": 23,
+      "test_homes": 12,
+      "test_parks": 5
+    },
+    {
+      "train_homes": 48,
+      "train_parks": 23,
+      "test_homes": 12,
+      "test_parks": 5
+    },
+    {
+      "train_homes": 48,
+      "train_parks": 22,
+      "test_homes": 12,
+      "test_parks": 6
+    },
+    {
+      "train_homes": 48,
+      "train_parks": 22,
+      "test_homes": 12,
+      "test_parks": 6
+    },
+    {
+      "train_homes": 48,
+      "train_parks": 22,
+      "test_homes": 12,
+      "test_parks": 6
+    }
+  ],
+  "extra_trees": {
+    "n": 60,
+    "accuracy": 0.5333333333333333,
+    "macro_f1": 0.41998050682261207,
+    "dark_recall": 0.2,
+    "dark_precision": 0.2,
+    "class_support": {
+      "bright": 23,
+      "medium": 32,
+      "dark": 5
+    },
+    "confusion_matrix": [
+      [
+        8,
+        13,
+        2
+      ],
+      [
+        7,
+        23,
+        2
+      ],
+      [
+        0,
+        4,
+        1
+      ]
+    ]
+  },
+  "brightness_baseline": {
+    "n": 60,
+    "accuracy": 0.48333333333333334,
+    "macro_f1": 0.33147804576376005,
+    "dark_recall": 0.0,
+    "dark_precision": null,
+    "class_support": {
+      "bright": 23,
+      "medium": 32,
+      "dark": 5
+    },
+    "confusion_matrix": [
+      [
+        11,
+        12,
+        0
+      ],
+      [
+        14,
+        18,
+        0
+      ],
+      [
+        1,
+        4,
+        0
+      ]
+    ]
+  },
+  "park_bootstrap_descriptive": {
+    "accuracy": {
+      "interval_95": [
+        0.390625,
+        0.6538636363636363
+      ],
+      "valid_resamples": 1000,
+      "total_resamples": 1000
+    },
+    "macro_f1": {
+      "interval_95": [
+        0.27183953088467583,
+        0.5711856972911447
+      ],
+      "valid_resamples": 1000,
+      "total_resamples": 1000
+    },
+    "dark_recall": {
+      "interval_95": [
+        0.0,
+        0.6666666666666666
+      ],
+      "valid_resamples": 998,
+      "total_resamples": 1000
+    }
+  },
+  "limitations": "Only 60 existing human labels; pooled out-of-fold predictions, not a locked final test; class support small; possible disagreement or ordering issue; no calibration claims."
+}
